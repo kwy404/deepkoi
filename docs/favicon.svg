@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
   <title id="t">deepkoi: two koi circling each other</title>
-  <circle cx="32" cy="32" r="31" fill="#14213D"/>
-  <circle cx="32" cy="32" r="27.5" fill="#FFF4E8"/>
+  <circle cx="32" cy="32" r="31" fill="#1D1C1A"/>
+  <circle cx="32" cy="32" r="27.5" fill="#F3EDE0"/>
   <g transform="rotate(-35 32 32)">
     <g id="koi">
-      <path d="M31 11 L38.6 7 L36.8 11.2 L38.8 15.4 Z" fill="#FF6A3D"/>
-      <path d="M32 11 A21 21 0 0 0 32 53 A10.5 10.5 0 0 0 32 32 A10.5 10.5 0 0 1 32 11 Z" fill="#FF6A3D"/>
-      <path d="M18.6 33 Q13 36.5 14.2 42.5 Q17.6 38.8 21.2 37.6 Z" fill="#E2502A"/>
-      <circle cx="32" cy="42.5" r="3.2" fill="#FFF4E8"/>
-      <circle cx="32.6" cy="42.5" r="1.5" fill="#14213D"/>
+      <path d="M31 11 L38.6 7 L36.8 11.2 L38.8 15.4 Z" fill="#C8361D"/>
+      <path d="M32 11 A21 21 0 0 0 32 53 A10.5 10.5 0 0 0 32 32 A10.5 10.5 0 0 1 32 11 Z" fill="#C8361D"/>
+      <path d="M18.6 33 Q13 36.5 14.2 42.5 Q17.6 38.8 21.2 37.6 Z" fill="#A92B15"/>
+      <circle cx="32" cy="42.5" r="3.2" fill="#F3EDE0"/>
+      <circle cx="32.6" cy="42.5" r="1.5" fill="#1D1C1A"/>
     </g>
     <g transform="rotate(180 32 32)">
-      <path d="M31 11 L38.6 7 L36.8 11.2 L38.8 15.4 Z" fill="#14213D"/>
-      <path d="M32 11 A21 21 0 0 0 32 53 A10.5 10.5 0 0 0 32 32 A10.5 10.5 0 0 1 32 11 Z" fill="#14213D"/>
-      <path d="M18.6 33 Q13 36.5 14.2 42.5 Q17.6 38.8 21.2 37.6 Z" fill="#2B3F6B"/>
-      <circle cx="32" cy="42.5" r="3.2" fill="#FFF4E8"/>
-      <circle cx="32.6" cy="42.5" r="1.5" fill="#FF6A3D"/>
+      <path d="M31 11 L38.6 7 L36.8 11.2 L38.8 15.4 Z" fill="#1D1C1A"/>
+      <path d="M32 11 A21 21 0 0 0 32 53 A10.5 10.5 0 0 0 32 32 A10.5 10.5 0 0 1 32 11 Z" fill="#1D1C1A"/>
+      <path d="M18.6 33 Q13 36.5 14.2 42.5 Q17.6 38.8 21.2 37.6 Z" fill="#46423B"/>
+      <circle cx="32" cy="42.5" r="3.2" fill="#F3EDE0"/>
+      <circle cx="32.6" cy="42.5" r="1.5" fill="#C8361D"/>
     </g>
   </g>
 </svg>

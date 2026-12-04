@@ -1,38 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
   <title id="t">deepkoi: deep equality for everything structuredClone can copy</title>
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0B1226"/>
-      <stop offset="1" stop-color="#1A2850"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.36" r="0.5">
-      <stop offset="0" stop-color="#FF6A3D" stop-opacity="0.3"/>
-      <stop offset="1" stop-color="#FF6A3D" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <path d="M45 0V630M90 0V630M135 0V630M180 0V630M225 0V630M270 0V630M315 0V630M360 0V630M405 0V630M450 0V630M495 0V630M540 0V630M585 0V630M630 0V630M675 0V630M720 0V630M765 0V630M810 0V630M855 0V630M900 0V630M945 0V630M990 0V630M1035 0V630M1080 0V630M1125 0V630M1170 0V630M0 45H1200M0 90H1200M0 135H1200M0 180H1200M0 225H1200M0 270H1200M0 315H1200M0 360H1200M0 405H1200M0 450H1200M0 495H1200M0 540H1200M0 585H1200" stroke="rgba(255,244,232,0.05)" stroke-width="1" fill="none"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <circle cx="600" cy="220" r="150" fill="none" stroke="#FF6A3D" stroke-opacity="0.5" stroke-width="1.5"/><circle cx="600" cy="220" r="205" fill="none" stroke="#FF6A3D" stroke-opacity="0.4" stroke-width="1.5"/><circle cx="600" cy="220" r="265" fill="none" stroke="#FF6A3D" stroke-opacity="0.3" stroke-width="1.5"/><circle cx="600" cy="220" r="330" fill="none" stroke="#FF6A3D" stroke-opacity="0.19999999999999996" stroke-width="1.5"/>
-  <g transform="translate(490 110) scale(3.4375)"><circle cx="32" cy="32" r="31" fill="#14213D"/>
-  <circle cx="32" cy="32" r="27.5" fill="#FFF4E8"/>
-  <g transform="rotate(-35 32 32)">
-    <g id="koi">
-      <path d="M31 11 L38.6 7 L36.8 11.2 L38.8 15.4 Z" fill="#FF6A3D"/>
-      <path d="M32 11 A21 21 0 0 0 32 53 A10.5 10.5 0 0 0 32 32 A10.5 10.5 0 0 1 32 11 Z" fill="#FF6A3D"/>
-      <path d="M18.6 33 Q13 36.5 14.2 42.5 Q17.6 38.8 21.2 37.6 Z" fill="#E2502A"/>
-      <circle cx="32" cy="42.5" r="3.2" fill="#FFF4E8"/>
-      <circle cx="32.6" cy="42.5" r="1.5" fill="#14213D"/>
-    </g>
-    <g transform="rotate(180 32 32)">
-      <path d="M31 11 L38.6 7 L36.8 11.2 L38.8 15.4 Z" fill="#14213D"/>
-      <path d="M32 11 A21 21 0 0 0 32 53 A10.5 10.5 0 0 0 32 32 A10.5 10.5 0 0 1 32 11 Z" fill="#14213D"/>
-      <path d="M18.6 33 Q13 36.5 14.2 42.5 Q17.6 38.8 21.2 37.6 Z" fill="#2B3F6B"/>
-      <circle cx="32" cy="42.5" r="3.2" fill="#FFF4E8"/>
-      <circle cx="32.6" cy="42.5" r="1.5" fill="#FF6A3D"/>
-    </g>
-  </g></g>
-  <text x="600" y="430" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-3" fill="#FFF4E8">deep<tspan fill="#FF6A3D">koi</tspan></text>
-  <text x="600" y="490" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="500" fill="#B9C3DA">Deep equality for everything structuredClone can copy.</text>
-  <text x="600" y="560" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="26" fill="#FF8A63">npm i deepkoi</text>
+  <style>svg{--ink:#1D1C1A;--shu:#C8361D;--paper:#F3EDE0;--koi-white:#FBF8F1;--koi-sumi:#1D1C1A;--ink-eye:#1D1C1A;--moon-glow:#E8C98A}</style>
+  <defs><filter id="og-brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><radialGradient id="og-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--moon-glow)" stop-opacity=".5"/><stop offset="1" stop-color="var(--moon-glow)" stop-opacity="0"/></radialGradient></defs>
+  <rect width="1200" height="630" fill="#F3EDE0"/>
+  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#1D1C1A" stroke-opacity=".18"/>
+  <g transform="translate(631.7 46.7) scale(0.8943)">
+    <circle cx="300" cy="300" r="270" fill="url(#og-glow)"/>
+    <g fill="none" stroke="var(--ink)" stroke-opacity=".14"><circle cx="300" cy="300" r="150"/><circle cx="300" cy="300" r="196"/></g>
+    <path d="M256.7 54.3L268.4 52L280.3 50.2L292.3 49.1L304.4 48.5L316.5 48.6L328.6 49.3L340.6 50.6L352.6 52.5L364.5 55L376.3 58.2L387.9 61.9L399.3 66.2L410.4 71L421.4 76.4L432 82.4L442.4 88.9L452.4 95.9L462.1 103.4L471.4 111.3L480.3 119.7L488.7 128.6L496.8 137.8L504.3 147.4L511.5 157.4L518.1 167.7L524.2 178.3L529.8 189.2L534.9 200.3L539.4 211.7L543.4 223.3L546.9 235L549.7 246.9L552.1 258.9L553.8 271.1L555 283.3L555.5 295.5L555.5 307.8L554.9 320.1L553.7 332.3L551.9 344.4L549.5 356.5L546.6 368.4L543 380.1L538.9 391.7L534.2 403.1L529 414.2L523.2 425L516.9 435.5L510.1 445.7L502.8 455.6L495 465L486.7 474.1L478 482.8L468.9 490.9L459.5 498.7L449.6 505.9L439.4 512.7L429 518.9L418.2 524.6L407.2 529.8L395.9 534.5L384.5 538.6L372.9 542.1L361.1 545.1L349.2 547.6L337.3 549.4L325.2 550.7L313.2 551.5L301.1 551.6L289 551.2L277 550.2L265 548.7L253.2 546.6L241.4 544L229.8 540.8L218.4 537.1L207.1 532.8L196.1 528L185.3 522.7L174.8 516.9L164.6 510.6L154.7 503.8L145.1 496.5L135.9 488.8L127.1 480.6L118.7 472L110.8 463L103.3 453.7L96.3 444L89.8 433.9L83.8 423.6L78.3 413L73.3 402.1L68.9 391L65.1 379.7L61.8 368.3L59.1 356.7L57 345L55.6 333.3L54.8 321.4L54.4 309.6L54.3 297.9L54.7 286.1L55.7 274.3L57.2 262.6L59.2 251L61.9 239.5L65 228.2L68.7 217L72.9 205.9L77.6 195.1L82.8 184.5L88.5 174.2L94.7 164.1L101.4 154.4L108.5 144.9L116 135.8L124 127.1L132.4 118.7L141.2 110.8L141.6 111.3L132.8 119.2L124.5 127.5L116.5 136.2L108.9 145.3L101.8 154.7L95.2 164.4L89 174.5L83.3 184.8L78.1 195.4L73.4 206.2L69.3 217.2L65.6 228.3L62.4 239.7L59.8 251.1L57.8 262.7L56.2 274.4L55.3 286.1L54.9 297.9L55 309.6L56 321.4L57.8 333L59.9 344.5L62.6 355.9L65.8 367.2L69.5 378.2L73.7 389.1L78.4 399.8L83.7 410.2L89.4 420.4L95.6 430.2L102.2 439.8L109.4 448.9L116.9 457.8L124.9 466.2L133.2 474.2L141.9 481.8L151 489L160.4 495.7L170.1 502L180.1 507.7L190.3 513L200.7 517.8L211.4 522.1L222.2 525.9L233.2 529.2L244.3 531.9L255.5 534.1L266.9 535.8L278.2 537L289.6 537.7L301 537.8L312.4 537.4L323.8 536.5L335.1 535L346.4 533L357.5 530.5L368.5 527.5L379.3 524L390 519.9L400.4 515.4L410.7 510.4L420.7 504.9L430.4 498.9L439.8 492.4L448.9 485.5L457.7 478.2L466.1 470.5L474.1 462.3L481.7 453.8L488.8 444.9L495.6 435.7L501.8 426.1L507.6 416.3L512.9 406.2L517.7 395.8L522 385.2L525.8 374.5L529 363.5L531.8 352.4L533.9 341.3L535.6 330L536.7 318.6L537.3 307.2L537.3 295.9L536.8 284.5L535.7 273.1L534.2 261.9L532.1 250.7L529.5 239.6L526.4 228.6L522.7 217.8L518.6 207.2L514 196.8L508.9 186.6L503.3 176.6L497.3 166.9L490.8 157.5L483.9 148.4L476.5 139.6L468.8 131.2L460.6 123.2L452.1 115.5L443.2 108.3L433.9 101.5L424.3 95.1L414.5 89.2L404.3 83.8L393.9 78.8L383.2 74.4L372.4 70.5L361.3 67.2L350.1 64.3L338.8 62L327.3 60.3L315.8 59.1L304.2 58.4L292.6 58.3L281 58.7L269.4 59.7L257.9 61.1Z" fill="var(--ink)" filter="url(#og-brush)"/>
+    <g transform="translate(400 262) rotate(120) scale(1.7) translate(-60 -24)" filter="url(#og-brush)">
+    <path d="M24 24 C16 18 9 9 1 6 C6 15 6 33 1 42 C9 39 16 30 24 24 Z" fill="var(--koi-white)" opacity=".9"/>
+    <path d="M78 13 C74 4 66 0 60 1 C64 6 68 11 70 14 Z M78 35 C74 44 66 48 60 47 C64 42 68 37 70 34 Z M44 13 C42 8 38 6 34 6 C37 9 38 12 39 14 Z M44 35 C42 40 38 42 34 42 C37 39 38 36 39 34 Z" fill="var(--koi-white)" opacity=".75"/>
+    <path d="M20 24 C27 12 50 8 74 10 C92 11 106 16 113 24 C106 32 92 37 74 38 C50 40 27 36 20 24 Z" fill="var(--koi-white)" stroke="var(--ink)" stroke-width="1.4"/>
+    <path d="M86 14 C96 16 104 20 108 24 C100 25 92 23 86 14 Z M52 12 C62 14 66 22 60 30 C52 32 44 28 44 22 C44 16 47 13 52 12 Z" fill="var(--shu)"/>
+    <circle cx="104" cy="19" r="1.7" fill="var(--ink-eye)"/><circle cx="104" cy="29" r="1.7" fill="var(--ink-eye)"/>
+  </g>
+    <g transform="translate(200 338) rotate(-60) scale(1.7) translate(-60 -24)" filter="url(#og-brush)">
+    <path d="M24 24 C16 18 9 9 1 6 C6 15 6 33 1 42 C9 39 16 30 24 24 Z" fill="var(--koi-sumi)" opacity=".9"/>
+    <path d="M78 13 C74 4 66 0 60 1 C64 6 68 11 70 14 Z M78 35 C74 44 66 48 60 47 C64 42 68 37 70 34 Z M44 13 C42 8 38 6 34 6 C37 9 38 12 39 14 Z M44 35 C42 40 38 42 34 42 C37 39 38 36 39 34 Z" fill="var(--koi-sumi)" opacity=".75"/>
+    <path d="M20 24 C27 12 50 8 74 10 C92 11 106 16 113 24 C106 32 92 37 74 38 C50 40 27 36 20 24 Z" fill="var(--koi-sumi)" stroke="var(--ink)" stroke-width="0"/>
+    <path d="M58 14 C66 18 70 26 64 33 C58 30 54 22 58 14 Z" fill="var(--koi-white)" opacity=".85"/>
+    <circle cx="104" cy="19" r="1.7" fill="var(--ink-eye)"/><circle cx="104" cy="29" r="1.7" fill="var(--ink-eye)"/>
+  </g>
+  </g>
+  <text x="90" y="250" font-family="'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', Georgia, 'Times New Roman', serif" font-size="120" font-weight="800" fill="#1D1C1A">deepkoi</text>
+  <path d="M0 5.3L5 4.1L10 3.7L15 3.5L20 3.3L25 3.2L30 3.1L35 3L40 2.9L45 2.9L50 2.8L55 2.8L60 2.8L65 2.8L70 2.8L75 2.8L80 2.8L85 2.8L90 2.8L95 2.8L100 2.8L105 2.8L110 2.8L115 2.8L120 2.8L125 2.8L130 2.8L135 2.8L140 2.8L145 2.8L150 2.8L155 2.8L160 2.9L165 2.9L170 2.9L175 2.9L180 2.9L185 2.9L190 2.9L195 3L200 3L205 3L210 3.1L215 3.1L220 3.2L225 3.3L230 3.3L235 3.4L240 3.5L245 3.6L250 3.8L255 3.9L260 4.1L265 4.3L270 4.6L275 5L280 5L285 5L290 5.1L295 5.1L300 5.1L300 6.1L295 6.2L290 6.4L285 6.6L280 6.8L275 7L270 7.5L265 7.9L260 8.1L255 8.3L250 8.3L245 8.4L240 8.4L235 8.5L230 8.7L225 8.9L220 9.1L215 9.5L210 9.9L205 10.3L200 10.7L195 11.1L190 11.4L185 11.7L180 11.9L175 12L170 12.1L165 12.1L160 12.1L155 12.1L150 12.2L145 12.3L140 12.4L135 12.6L130 12.9L125 13.2L120 13.5L115 13.7L110 13.9L105 14.1L100 14.1L95 14L90 13.9L85 13.7L80 13.5L75 13.3L70 13L65 12.9L60 12.7L55 12.7L50 12.6L45 12.6L40 12.6L35 12.6L30 12.5L25 12.3L20 12L15 11.6L10 11L5 10.3L0 8.8Z" transform="translate(94 282)" fill="#C8361D" filter="url(#og-brush)"/>
+  <text x="94" y="360" font-family="'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', Georgia, 'Times New Roman', serif" font-size="34" font-weight="500" fill="#5B574F">Deep equality for everything</text>
+  <text x="94" y="406" font-family="'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif JP', Georgia, 'Times New Roman', serif" font-size="34" font-weight="500" fill="#5B574F"><tspan font-family="'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" fill="#C8361D">structuredClone</tspan> can copy.</text>
+  <text x="94" y="520" font-family="'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="28" fill="#1D1C1A"><tspan fill="#C8361D">$</tspan> npm i deepkoi</text>
+  <text x="94" y="566" font-family="'Fragment Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="18" fill="#5B574F">Map, Set, typed arrays, errors, cycles. Zero dependencies.</text>
+  <g transform="translate(1080 60)"><svg class="seal" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><defs><filter id="os-brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><mask id="os-m"><rect width="64" height="64" fill="#fff"/><g fill="#000" font-family="'Shippori Mincho', serif" font-weight="800"><text x="32" y="29" text-anchor="middle" font-size="24">深</text><text x="32" y="55" text-anchor="middle" font-size="24">鯉</text></g></mask></defs><rect x="4" y="4" width="56" height="56" rx="5" fill="var(--shu)" mask="url(#os-m)" filter="url(#os-brush)"/></svg></g>
 </svg>
