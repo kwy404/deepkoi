@@ -8,9 +8,10 @@ import { equal, strictEqual } from '../src/index.js';
 import { makeGenerator, mutate } from './helpers/random.js';
 
 // Node changed isDeepStrictEqual several times (cause, lastIndex, resizable
-// buffers), so the comparison with it is pinned to Node 22 and later.
-const MODERN = Number(process.versions.node.split('.')[0]) >= 22;
-const opts = { skip: !MODERN && 'isDeepStrictEqual semantics differ before Node 22' };
+// buffers, and cycle handling in later 22.x releases), so the comparison with
+// it is pinned to Node 24 and later. deepkoi's own answers are checked on every version.
+const MODERN = Number(process.versions.node.split('.')[0]) >= 24;
+const opts = { skip: !MODERN && 'isDeepStrictEqual semantics differ before Node 24' };
 
 const shared = {};
 const withProp = (o) => Object.assign(o, { extra: 1 });
