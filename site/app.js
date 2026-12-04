@@ -310,7 +310,7 @@ for (const btn of document.querySelectorAll('[data-copy]')) {
 
 /* ---------- header condenses on scroll, parallax, counters ---------- */
 
-const header = document.querySelector('.site-header');
+const header = document.querySelector('.masthead');
 const layers = [...document.querySelectorAll('.parallax')];
 let ticking = false;
 const onScroll = () => {
@@ -352,4 +352,278 @@ if ('IntersectionObserver' in window) {
     }
   });
   document.querySelectorAll('[data-count]').forEach((el) => counters.observe(el));
+}
+
+/* ---------- hero: two koi that notice the pointer ---------- */
+
+const pondCanvas = document.getElementById('pond');
+if (pondCanvas && pondCanvas.getContext) {
+  const wrap = pondCanvas.parentElement;
+  const ctx = pondCanvas.getContext('2d');
+  const C = 300; // the drawing works in the 600 by 600 space of the hero SVG
+  let scale = 1;
+  let colors = {};
+  const readColors = () => {
+    const css = getComputedStyle(document.documentElement);
+    const v = (name) => css.getPropertyValue(name).trim();
+    colors = { ink: v('--ink'), shu: v('--shu'), white: v('--koi-white'), sumi: v('--koi-sumi'), eye: v('--ink-eye') };
+  };
+  readColors();
+  new MutationObserver(() => {
+    readColors();
+    if (reduced) draw(performance.now());
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+  const SEG = 16;
+  const makeKoi = (scheme, phase) => {
+    const a = phase;
+    const x = C + Math.cos(a) * 95;
+    const y = C + Math.sin(a) * 95;
+    const heading = a + Math.PI / 2;
+    const pts = Array.from({ length: SEG }, (_, i) => ({ x: x - Math.cos(heading) * i * 7, y: y - Math.sin(heading) * i * 7 }));
+    return { scheme, phase, heading, speed: 1.1, pts, wiggle: Math.random() * 6 };
+  };
+  const fish = [makeKoi('kohaku', 0), makeKoi('sumi', Math.PI)];
+  const ripples = [];
+  let pointer = null;
+  let flee = null;
+  let orbit = 0;
+
+  const toLocal = (e) => {
+    const r = pondCanvas.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * 600, y: ((e.clientY - r.top) / r.height) * 600 };
+  };
+  wrap.addEventListener('pointermove', (e) => (pointer = toLocal(e)));
+  wrap.addEventListener('pointerleave', () => (pointer = null));
+  wrap.addEventListener('pointerdown', (e) => {
+    const p = toLocal(e);
+    ripples.push({ ...p, t: performance.now() });
+    flee = { ...p, until: performance.now() + 1400 };
+    if (reduced) draw(performance.now());
+  });
+
+  const resize = () => {
+    const r = wrap.getBoundingClientRect();
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    pondCanvas.width = Math.round(r.width * dpr);
+    pondCanvas.height = Math.round(r.height * dpr);
+    scale = (r.width * dpr) / 600;
+    if (reduced) draw(performance.now());
+  };
+  new ResizeObserver(resize).observe(wrap);
+
+  const clampToPond = (p, max = 205) => {
+    const dx = p.x - C;
+    const dy = p.y - C;
+    const d = Math.hypot(dx, dy);
+    return d > max ? { x: C + (dx / d) * max, y: C + (dy / d) * max } : p;
+  };
+
+  const step = (now) => {
+    orbit += 0.0045;
+    for (const k of fish) {
+      const a = orbit + k.phase;
+      let target = { x: C + Math.cos(a) * 100, y: C + Math.sin(a) * 100 };
+      let pace = 1.1;
+      if (pointer) {
+        const p = clampToPond(pointer, 190);
+        const side = k.scheme === 'kohaku' ? 1 : -1;
+        target = { x: p.x + Math.cos(a) * 38 * side, y: p.y + Math.sin(a) * 38 * side };
+        pace = 1.5;
+      }
+      if (flee && now < flee.until) {
+        const dx = k.pts[0].x - flee.x;
+        const dy = k.pts[0].y - flee.y;
+        const d = Math.hypot(dx, dy) || 1;
+        if (d < 170) {
+          target = clampToPond({ x: k.pts[0].x + (dx / d) * 160, y: k.pts[0].y + (dy / d) * 160 });
+          pace = 3.2;
+        }
+      }
+      const head = k.pts[0];
+      const want = Math.atan2(target.y - head.y, target.x - head.x);
+      let turn = want - k.heading;
+      turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      k.heading += Math.max(-0.06, Math.min(0.06, turn)) + Math.sin(now / 340 + k.wiggle) * 0.012;
+      k.speed += (pace - k.speed) * 0.04;
+      head.x += Math.cos(k.heading) * k.speed;
+      head.y += Math.sin(k.heading) * k.speed;
+      const kept = clampToPond(head, 225);
+      head.x = kept.x;
+      head.y = kept.y;
+      for (let i = 1; i < SEG; i++) {
+        const prev = k.pts[i - 1];
+        const cur = k.pts[i];
+        const dx = cur.x - prev.x;
+        const dy = cur.y - prev.y;
+        const d = Math.hypot(dx, dy) || 1;
+        cur.x = prev.x + (dx / d) * 8.6;
+        cur.y = prev.y + (dy / d) * 8.6;
+      }
+    }
+  };
+
+  // half width of the body at spine index i: a koi is widest just behind the head
+  const width = (i) => {
+    const t = i / (SEG - 1);
+    return 4 + 20 * Math.sin(Math.PI * Math.min(1, (t + 0.1) * 1.05)) * (1 - t * 0.75);
+  };
+  const sides = (k) => {
+    const left = [];
+    const right = [];
+    k.pts.forEach((p, i) => {
+      const q = k.pts[Math.min(SEG - 1, i + 1)];
+      const r0 = k.pts[Math.max(0, i - 1)];
+      const ang = Math.atan2(r0.y - q.y, r0.x - q.x) + Math.PI / 2;
+      const w = width(i);
+      left.push({ x: p.x + Math.cos(ang) * w, y: p.y + Math.sin(ang) * w });
+      right.push({ x: p.x - Math.cos(ang) * w, y: p.y - Math.sin(ang) * w });
+    });
+    return { left, right };
+  };
+  const smooth = (points) => {
+    ctx.moveTo(points[0].x, points[0].y);
+    for (let i = 1; i < points.length - 1; i++) {
+      const mx = (points[i].x + points[i + 1].x) / 2;
+      const my = (points[i].y + points[i + 1].y) / 2;
+      ctx.quadraticCurveTo(points[i].x, points[i].y, mx, my);
+    }
+    const last = points[points.length - 1];
+    ctx.lineTo(last.x, last.y);
+  };
+  const blob = (k, i, rw, color) => {
+    const p = k.pts[i];
+    const q = k.pts[i + 1];
+    const ang = Math.atan2(p.y - q.y, p.x - q.x);
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(ang);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 15, width(i) * rw, 0, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.restore();
+  };
+  const drawKoi = (k, now) => {
+    const body = k.scheme === 'kohaku' ? colors.white : colors.sumi;
+    const { left, right } = sides(k);
+    const tail = k.pts[SEG - 1];
+    const before = k.pts[SEG - 3];
+    const ta = Math.atan2(tail.y - before.y, tail.x - before.x);
+    const flick = Math.sin(now / 160 + k.wiggle) * 0.35;
+    // tail fin
+    ctx.beginPath();
+    ctx.moveTo(tail.x, tail.y);
+    ctx.quadraticCurveTo(tail.x + Math.cos(ta + 0.6 + flick) * 26, tail.y + Math.sin(ta + 0.6 + flick) * 26, tail.x + Math.cos(ta + 0.45 + flick) * 30, tail.y + Math.sin(ta + 0.45 + flick) * 30);
+    ctx.quadraticCurveTo(tail.x + Math.cos(ta + flick) * 16, tail.y + Math.sin(ta + flick) * 16, tail.x + Math.cos(ta - 0.45 + flick) * 30, tail.y + Math.sin(ta - 0.45 + flick) * 30);
+    ctx.quadraticCurveTo(tail.x + Math.cos(ta - 0.6 + flick) * 20, tail.y + Math.sin(ta - 0.6 + flick) * 20, tail.x, tail.y);
+    ctx.fillStyle = body;
+    ctx.globalAlpha = 0.8;
+    ctx.fill();
+    // pectoral fins
+    for (const s of [1, -1]) {
+      const p = k.pts[4];
+      const q = k.pts[5];
+      const ang = Math.atan2(p.y - q.y, p.x - q.x);
+      const sweep = Math.sin(now / 260 + k.wiggle + s) * 0.25;
+      ctx.beginPath();
+      ctx.ellipse(p.x + Math.cos(ang + s * 1.6) * 20, p.y + Math.sin(ang + s * 1.6) * 20, 15, 6.5, ang + s * (2.3 + sweep), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    // body
+    ctx.beginPath();
+    smooth(left);
+    const rr = [...right].reverse();
+    for (const p of rr) ctx.lineTo(p.x, p.y);
+    const h = k.pts[0];
+    const h1 = k.pts[1];
+    const ha = Math.atan2(h.y - h1.y, h.x - h1.x);
+    ctx.quadraticCurveTo(h.x + Math.cos(ha) * 9, h.y + Math.sin(ha) * 9, left[0].x, left[0].y);
+    ctx.closePath();
+    ctx.fillStyle = body;
+    ctx.fill();
+    if (k.scheme === 'kohaku') {
+      ctx.save();
+      ctx.clip();
+      blob(k, 1, 0.75, colors.shu);
+      blob(k, 5, 1.05, colors.shu);
+      blob(k, 9, 0.8, colors.shu);
+      ctx.restore();
+      ctx.strokeStyle = colors.ink;
+      ctx.globalAlpha = 0.35;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    } else {
+      ctx.save();
+      ctx.clip();
+      blob(k, 6, 0.6, colors.white);
+      ctx.restore();
+    }
+    // eyes
+    ctx.fillStyle = colors.eye;
+    for (const s of [1, -1]) {
+      ctx.beginPath();
+      ctx.arc(h.x - Math.cos(ha) * 4 + Math.cos(ha + s * Math.PI / 2) * 6, h.y - Math.sin(ha) * 4 + Math.sin(ha + s * Math.PI / 2) * 6, 1.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+  const drawRipples = (now) => {
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const age = (now - ripples[i].t) / 2600;
+      if (age > 1) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      for (let j = 0; j < 3; j++) {
+        const a = age - j * 0.12;
+        if (a <= 0) continue;
+        ctx.beginPath();
+        ctx.arc(ripples[i].x, ripples[i].y, 6 + a * 120, 0, Math.PI * 2);
+        ctx.strokeStyle = colors.ink;
+        ctx.globalAlpha = (1 - a) * 0.5;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  };
+  function draw(now) {
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, 600, 600);
+    drawRipples(now);
+    // shadows under the fish, a hint of depth
+    ctx.save();
+    ctx.translate(6, 9);
+    ctx.globalAlpha = 0.12;
+    const keep = colors;
+    colors = { ...colors, white: keep.ink, sumi: keep.ink, shu: keep.ink, eye: keep.ink };
+    for (const k of fish) drawKoi(k, now);
+    colors = keep;
+    ctx.restore();
+    ctx.globalAlpha = 1;
+    for (const k of fish) drawKoi(k, now);
+  }
+
+  wrap.classList.add('js-pond');
+  if (reduced) {
+    for (let i = 0; i < 40; i++) step(0);
+    resize();
+  } else {
+    let visible = true;
+    let raf = 0;
+    const loop = (now) => {
+      step(now);
+      draw(now);
+      raf = visible ? requestAnimationFrame(loop) : 0;
+    };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) raf = requestAnimationFrame(loop);
+    }).observe(wrap);
+    for (let i = 0; i < 40; i++) step(0);
+    resize();
+    raf = requestAnimationFrame(loop);
+  }
 }
