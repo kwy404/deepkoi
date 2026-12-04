@@ -1,0 +1,66 @@
+{
+  "name": "deepkoi",
+  "version": "0.1.0",
+  "description": "Deep equality for everything structuredClone can copy: Map, Set, typed arrays, errors, cycles and shared references, with a strict mode and a diff path for test runners.",
+  "keywords": [
+    "deep-equal",
+    "deep-equality",
+    "isequal",
+    "equal",
+    "compare",
+    "structuredclone",
+    "diff",
+    "map",
+    "set",
+    "typed-array",
+    "circular"
+  ],
+  "homepage": "https://kwy404.github.io/deepkoi/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kwy404/deepkoi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kwy404/deepkoi/issues"
+  },
+  "license": "MIT",
+  "author": "Alexandre Kohler (https://github.com/kwy404)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.ts",
+        "default": "./src/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./src/index.js",
+  "types": "./index.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test",
+    "coverage": "node --test --experimental-test-coverage",
+    "bench": "node bench/run.mjs",
+    "size": "node scripts/size.mjs",
+    "site": "node scripts/build-site.mjs",
+    "serve": "node scripts/serve.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  }
+}
