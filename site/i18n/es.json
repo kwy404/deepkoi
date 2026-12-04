@@ -17,6 +17,7 @@
   "hero_eyebrow": "v0.1.0, cero dependencias, 4,9 kB gzip",
   "hero_title_html": "Igualdad profunda para todo lo que <span class=\"grad\">structuredClone</span> puede copiar.",
   "hero_sub": "deepkoi compara Maps con claves de objeto, Sets, typed arrays, errores, ciclos y referencias compartidas tal como la plataforma los copia, y señala el punto exacto donde dos valores se separan.",
+  "hero_hint": "Toca el agua. Los koi lo notarán.",
   "hero_try": "Probar el playground",
   "hero_api": "Leer la API",
   "why_title": "¿Por qué otro deep equal?",

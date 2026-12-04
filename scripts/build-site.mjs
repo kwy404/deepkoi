@@ -201,8 +201,8 @@ function whyTable(t) {
   const word = { eq: t.v_equal, ne: t.v_notequal, hangs: t.v_hangs, overflow: t.v_overflow };
   const cell = (got, expected) =>
     got === expected
-      ? `<span class="ok">${icon('circle-check')}${esc(word[got])}</span>`
-      : `<span class="bad">${icon('circle-x')}${esc(word[got])}</span>`;
+      ? `<span class="ok"><i class="mark-ok" aria-hidden="true"></i>${esc(word[got])}</span>`
+      : `<span class="bad"><i class="mark-bad" aria-hidden="true"></i>${esc(word[got])}</span>`;
   let html = '<table><thead><tr><th scope="col">' + esc(t.why_case) + '</th><th scope="col">' + esc(t.why_expected) + '</th>';
   for (const lib of LIBS) html += '<th scope="col"' + (lib === 'deepkoi' ? ' class="hl-col"' : '') + '><code>' + lib + '</code></th>';
   html += '</tr></thead><tbody>';
@@ -224,21 +224,20 @@ function chart(caseName) {
   const max = rows[0][1];
   const W = 720;
   const labelW = 230;
-  const barW = W - labelW - 80;
-  const rowH = 38;
-  const H = rows.length * rowH + 10;
+  const barW = W - labelW - 84;
+  const rowH = 40;
+  const H = rows.length * rowH + 8;
+  const fid = 'bb' + CASE_LABELS.indexOf(caseName);
   let svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(caseName)}">`;
-  const gid = 'koiGrad' + CASE_LABELS.indexOf(caseName);
-  svg += `<defs><linearGradient id="${gid}" x1="0" x2="1"><stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs>`;
+  svg += `<defs><filter id="${fid}" x="-2%" y="-30%" width="104%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.08 0.5" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>`;
   rows.forEach(([lib, ops], i) => {
     const y = i * rowH + 6;
-    const w = Math.max(3, (ops / max) * barW);
+    const w = Math.max(4, (ops / max) * barW);
     const cls = lib === 'deepkoi equal' ? 'bar me' : lib === 'deepkoi strictEqual' ? 'bar me2' : 'bar';
-    svg += `<text x="0" y="${y + 19}" class="${lib.startsWith('deepkoi') ? '' : 'muted'}">${esc(lib)}</text>`;
-    svg += `<rect class="track" x="${labelW}" y="${y + 4}" width="${barW}" height="22" rx="7"/>`;
-    const fill = cls === 'bar me' ? ` style="fill: url(#${gid})"` : '';
-    svg += `<rect class="${cls}"${fill} x="${labelW}" y="${y + 4}" width="${w.toFixed(1)}" height="22" rx="7"/>`;
-    svg += `<text x="${labelW + w + 8}" y="${y + 20}">${fmt(ops)}</text>`;
+    svg += `<text x="0" y="${y + 20}" class="${lib.startsWith('deepkoi') ? 'mine' : 'muted'}">${esc(lib)}</text>`;
+    svg += `<path class="rule" d="M${labelW} ${y + 30}H${labelW + barW}"/>`;
+    svg += `<rect class="${cls}" filter="url(#${fid})" x="${labelW}" y="${y + 7}" width="${w.toFixed(1)}" height="18" rx="2"/>`;
+    svg += `<text class="val" x="${(labelW + w + 10).toFixed(1)}" y="${y + 21}">${fmt(ops)}</text>`;
   });
   return svg + '</svg>';
 }
@@ -268,16 +267,20 @@ const urlOf = (l) => SITE + l.path;
 
 const FAQ_COUNT = 7;
 
+// Seal stamps: deep koi for the brand, done for copy feedback, koi in the footer.
+const SEALS = { brand: '深鯉', copy: '済', foot: '鯉' };
+
 function howto(t) {
-  const tiles = ['tile-koi', 'tile-teal', 'tile-violet', 'tile-gold'];
-  const glyphs = ['equal', 'braces', 'route', 'refresh'];
+  const mark = '問'; // the character for a question
   return HOWTO.map(
-    (name, i) => `<article class="how glass reveal">
-          <h3><span class="tile ${tiles[i]}">${icon(glyphs[i])}</span>${esc(t[name + '_t'])}</h3>
-          <p>${esc(t[name + '_d'])}</p>
-          <div class="window how-win">
-            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-tab">${icon('code')} example.js</span>
-              <button type="button" class="how-copy" data-copy="${name}" aria-label="${esc(t.copy)}: ${esc(t[name + '_t'])}">${icon('copy')}<span>${esc(t.copy)}</span></button></div>
+    (name, i) => `<article class="koan reveal">
+          <p class="koan-mark" aria-hidden="true">${mark}<small>0${i + 1}</small></p>
+          <div class="koan-text">
+            <h3>${esc(t[name + '_t'])}</h3>
+            <p>${esc(t[name + '_d'])}</p>
+          </div>
+          <div class="paper-code">
+            <button type="button" class="stamp-copy" data-copy="${name}" aria-label="${esc(t.copy)}: ${esc(t[name + '_t'])}"><span>${esc(t.copy)}</span>${art.seal(SEALS.copy, 'koan-seal-' + i, 28)}</button>
             ${codeWindow(name)}
           </div>
         </article>`,
@@ -374,7 +377,6 @@ function page(lang) {
     ogLocale: lang.og,
     alternates,
     redirect,
-    extraFont: lang.code === 'ja' ? '&family=Noto+Sans+JP:wght@400;500;700' : '',
     css,
     jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'),
     langIndex: String(LANGS.indexOf(lang)),
@@ -394,7 +396,13 @@ function page(lang) {
     module: moduleCode,
   };
 
+  let dividers = 0;
   const html = template.replace(/\{\{([a-z]+)(?::([\w-]+))?\}\}/gi, (whole, kind, arg) => {
+    if (kind === 'divider') return art.divider('dv' + dividers++);
+    if (kind === 'seal') {
+      if (!(arg in SEALS)) throw new Error('site: unknown seal ' + arg);
+      return art.seal(SEALS[arg], 'seal-' + arg);
+    }
     if (kind === 't') {
       if (!(arg in t)) throw new Error(`site: missing string ${arg} (${lang.code})`);
       return esc(t[arg]);
@@ -432,19 +440,23 @@ const notFound = `<!doctype html>
 <title>Not found | deepkoi</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/deepkoi/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <style>
-  :root { --pond-1: #2a6f97; --pond-2: #174a73; --pond-3: #0b2a4a; --pond-rim-1: #33456e; --pond-rim-2: #162040; }
-  body { min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; font-family: ui-sans-serif, system-ui, sans-serif; padding: 1rem;
-    background: radial-gradient(circle at 50% 35%, rgba(255,106,61,.25), transparent 55%), #0b1226; color: #f3f1ec; }
-  .logo { width: min(320px, 80vw); margin: 0 auto; }
+  :root { --paper: #F3EDE0; --ink: #1D1C1A; --soft: #5B574F; --shu: #C8361D; color-scheme: only light; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #0C1316; --ink: #ECE6D6; --soft: #A3ACA5; --shu: #E2553C; color-scheme: only dark; } }
+  body { min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; background: var(--paper); color: var(--ink); font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; }
+  .logo { width: min(300px, 70vw); margin: 0 auto; }
   .logo svg { width: 100%; height: auto; display: block; }
-  .ring-pulse circle { transform-origin: 240px 240px; animation: ring 4s ease-out infinite; }
-  @keyframes ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
-  h1 { font-size: 2.2rem; margin: 1.5rem 0 .5rem; }
-  p { color: #aab4cc; margin: 0 0 1.5rem; }
-  a { color: #fff; background: linear-gradient(135deg, #ff6a3d, #f0532a); padding: .75rem 1.3rem; border-radius: 999px; text-decoration: none; font-weight: 600; }
-  a:focus-visible { outline: 2px solid #ffb547; outline-offset: 3px; }
+  .ring-pulse circle { transform-origin: 240px 240px; animation: ring 5s ease-out infinite; }
+  .ring-pulse circle + circle { animation-delay: 2.5s; }
+  @keyframes ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+  h1 { font-family: 'Shippori Mincho', serif; font-size: clamp(2rem, 6vw, 3rem); margin: 2rem 0 .5rem; letter-spacing: -.01em; }
+  p { color: var(--soft); margin: 0 0 2rem; }
+  a { color: var(--paper); background: var(--ink); padding: .8rem 1.5rem; text-decoration: none; font-weight: 500; }
+  a:hover { background: var(--shu); }
+  a:focus-visible { outline: 2px solid var(--shu); outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .ring-pulse circle { animation: none; } }
 </style>
 </head>

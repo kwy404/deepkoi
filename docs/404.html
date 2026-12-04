@@ -6,38 +6,32 @@
 <title>Not found | deepkoi</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/deepkoi/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
 <style>
-  :root { --pond-1: #2a6f97; --pond-2: #174a73; --pond-3: #0b2a4a; --pond-rim-1: #33456e; --pond-rim-2: #162040; }
-  body { min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; font-family: ui-sans-serif, system-ui, sans-serif; padding: 1rem;
-    background: radial-gradient(circle at 50% 35%, rgba(255,106,61,.25), transparent 55%), #0b1226; color: #f3f1ec; }
-  .logo { width: min(320px, 80vw); margin: 0 auto; }
+  :root { --paper: #F3EDE0; --ink: #1D1C1A; --soft: #5B574F; --shu: #C8361D; color-scheme: only light; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #0C1316; --ink: #ECE6D6; --soft: #A3ACA5; --shu: #E2553C; color-scheme: only dark; } }
+  body { min-height: 100vh; margin: 0; display: grid; place-items: center; text-align: center; padding: 1.5rem; background: var(--paper); color: var(--ink); font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; }
+  .logo { width: min(300px, 70vw); margin: 0 auto; }
   .logo svg { width: 100%; height: auto; display: block; }
-  .ring-pulse circle { transform-origin: 240px 240px; animation: ring 4s ease-out infinite; }
-  @keyframes ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
-  h1 { font-size: 2.2rem; margin: 1.5rem 0 .5rem; }
-  p { color: #aab4cc; margin: 0 0 1.5rem; }
-  a { color: #fff; background: linear-gradient(135deg, #ff6a3d, #f0532a); padding: .75rem 1.3rem; border-radius: 999px; text-decoration: none; font-weight: 600; }
-  a:focus-visible { outline: 2px solid #ffb547; outline-offset: 3px; }
+  .ring-pulse circle { transform-origin: 240px 240px; animation: ring 5s ease-out infinite; }
+  .ring-pulse circle + circle { animation-delay: 2.5s; }
+  @keyframes ring { from { transform: scale(.4); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+  h1 { font-family: 'Shippori Mincho', serif; font-size: clamp(2rem, 6vw, 3rem); margin: 2rem 0 .5rem; letter-spacing: -.01em; }
+  p { color: var(--soft); margin: 0 0 2rem; }
+  a { color: var(--paper); background: var(--ink); padding: .8rem 1.5rem; text-decoration: none; font-weight: 500; }
+  a:hover { background: var(--shu); }
+  a:focus-visible { outline: 2px solid var(--shu); outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { .ring-pulse circle { animation: none; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="logo"><svg viewBox="0 0 480 480" class="pond" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="ep-water" cx="0.42" cy="0.38" r="0.7"><stop offset="0" stop-color="var(--pond-1)"/><stop offset="0.65" stop-color="var(--pond-2)"/><stop offset="1" stop-color="var(--pond-3)"/></radialGradient>
-    <radialGradient id="ep-shine" cx="0.3" cy="0.25" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="ep-pad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd39a"/><stop offset="1" stop-color="#1f8f6a"/></linearGradient>
-    <clipPath id="ep-wclip"><circle cx="240" cy="240" r="214"/></clipPath>
-    <linearGradient id="ep-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pond-rim-1)"/><stop offset="1" stop-color="var(--pond-rim-2)"/></linearGradient>
-  </defs>
-  <circle cx="240" cy="240" r="232" fill="url(#ep-rim)"/>
-  <circle cx="240" cy="240" r="214" fill="url(#ep-water)"/>
-  <g class="ring-pulse" fill="none" stroke="#fff" stroke-opacity="0.35"><circle cx="240" cy="240" r="40"/><circle cx="240" cy="240" r="80" stroke-opacity="0.2"/><circle cx="240" cy="240" r="120" stroke-opacity="0.1"/></g>
-  <g clip-path="url(#ep-wclip)"><g transform="translate(340 160) rotate(30)"><path d="M0 0L42.6 -10.9A44 44 0 1 1 42.6 10.9Z" fill="url(#ep-pad)"/><path d="M0 0L-35.2 0M0 0L-22 -26.4M0 0L-22 26.4" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/></g><g transform="translate(150 330) rotate(-120)"><path d="M0 0L29.1 -7.4A30 30 0 1 1 29.1 7.4Z" fill="url(#ep-pad)"/><path d="M0 0L-24 0M0 0L-15 -18M0 0L-15 18" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5"/></g></g>
-  <text x="240" y="256" text-anchor="middle" font-family="Bricolage Grotesque, system-ui, sans-serif" font-weight="800" font-size="56" fill="#fff" fill-opacity="0.85">404</text>
-  <circle cx="240" cy="240" r="214" fill="url(#ep-shine)"/>
+  <div class="logo"><svg viewBox="0 0 480 480" aria-hidden="true" focusable="false">
+  <defs><filter id="ep-brush" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></defs>
+  <g class="ring-pulse" fill="none" stroke="var(--ink)" stroke-opacity=".35"><circle cx="240" cy="240" r="60"/><circle cx="240" cy="240" r="60"/></g>
+  <path d="M206.5 50L215.6 48.2L224.8 46.8L234.1 45.8L243.4 45.4L252.8 45.4L262.1 45.9L271.5 46.9L280.7 48.3L290 50.2L299.1 52.6L308.1 55.5L316.9 58.8L325.6 62.6L334.1 66.8L342.3 71.4L350.3 76.4L358.1 81.8L365.6 87.6L372.8 93.8L379.7 100.3L386.2 107.2L392.4 114.3L398.3 121.8L403.8 129.5L408.9 137.5L413.6 145.7L418 154.2L421.9 162.8L425.4 171.6L428.5 180.6L431.2 189.7L433.4 198.9L435.2 208.2L436.6 217.6L437.5 227.1L437.9 236.5L437.9 246L437.5 255.5L436.6 265L435.2 274.4L433.4 283.8L431.1 293L428.3 302.1L425.1 311.1L421.5 319.9L417.5 328.5L413 336.9L408.1 345L402.8 352.9L397.1 360.6L391.1 367.9L384.6 374.9L377.9 381.6L370.8 387.9L363.5 393.9L355.8 399.4L347.9 404.6L339.8 409.4L331.5 413.8L322.9 417.8L314.2 421.4L305.3 424.5L296.4 427.2L287.3 429.5L278.1 431.4L268.8 432.8L259.5 433.8L250.2 434.3L240.8 434.4L231.5 434.1L222.2 433.3L213 432.2L203.8 430.5L194.7 428.5L185.8 426L176.9 423.2L168.2 419.9L159.7 416.2L151.4 412.1L143.2 407.6L135.3 402.7L127.7 397.5L120.3 391.9L113.2 385.9L106.4 379.6L99.9 373L93.7 366L87.9 358.8L82.5 351.3L77.5 343.5L72.8 335.5L68.6 327.3L64.8 318.9L61.4 310.4L58.5 301.6L55.9 292.8L53.9 283.8L52.3 274.8L51.2 265.7L50.7 256.6L50.4 247.5L50.3 238.3L50.6 229.2L51.3 220.2L52.5 211.1L54.1 202.2L56.1 193.3L58.6 184.5L61.4 175.9L64.6 167.4L68.2 159L72.3 150.8L76.6 142.8L81.4 135L86.5 127.5L92 120.2L97.8 113.1L104 106.3L110.5 99.9L117.2 93.7L117.6 94.2L110.9 100.3L104.4 106.8L98.3 113.5L92.5 120.5L87 127.8L81.9 135.4L77.2 143.1L72.8 151.1L68.8 159.3L65.2 167.6L62 176.1L59.1 184.7L56.7 193.5L54.7 202.3L53.1 211.2L51.9 220.2L51.2 229.3L50.9 238.3L51 247.4L51.7 256.5L53.1 265.4L54.8 274.3L56.9 283.1L59.3 291.8L62.2 300.4L65.4 308.8L69.1 317L73.1 325L77.5 332.9L82.3 340.4L87.5 347.8L93 354.9L98.8 361.6L105 368.1L111.4 374.3L118.2 380.2L125.2 385.7L132.4 390.8L139.9 395.6L147.6 400L155.5 404.1L163.6 407.7L171.8 411L180.1 413.9L188.6 416.4L197.1 418.5L205.8 420.2L214.5 421.5L223.2 422.4L232 422.9L240.8 423L249.6 422.7L258.3 422L267 420.9L275.7 419.4L284.2 417.5L292.7 415.2L301.1 412.5L309.3 409.4L317.4 405.9L325.3 402.1L333 397.9L340.5 393.3L347.8 388.3L354.8 383L361.6 377.4L368 371.4L374.2 365.2L380.1 358.6L385.6 351.8L390.8 344.6L395.7 337.3L400.1 329.7L404.2 321.9L407.9 313.9L411.2 305.7L414.1 297.4L416.6 289L418.7 280.4L420.4 271.8L421.6 263.1L422.5 254.4L422.9 245.6L422.9 236.8L422.5 228L421.7 219.3L420.5 210.6L418.9 202L416.8 193.4L414.4 185L411.7 176.7L408.5 168.5L404.9 160.4L401 152.6L396.7 144.9L392.1 137.4L387.1 130.1L381.8 123.1L376.2 116.3L370.2 109.8L363.9 103.6L357.3 97.7L350.5 92.1L343.3 86.8L336 81.9L328.3 77.3L320.5 73.1L312.5 69.3L304.2 65.9L295.9 62.9L287.3 60.3L278.7 58.1L269.9 56.3L261.1 55L252.2 54L243.3 53.6L234.3 53.5L225.3 53.8L216.4 54.6L207.5 55.7Z" fill="var(--ink)" filter="url(#ep-brush)"/>
 </svg></div>
   <h1>This pond is empty</h1>
   <p>The page you are looking for swam away.</p>
