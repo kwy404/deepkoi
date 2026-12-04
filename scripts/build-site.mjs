@@ -41,7 +41,7 @@ const enKeys = keysOf(strings.en).sort().join();
 for (const l of LANGS) {
   if (keysOf(strings[l.code]).sort().join() !== enKeys) throw new Error(`site: ${l.code}.json keys differ from en.json`);
   const text = JSON.stringify(strings[l.code]);
-  if (/[–—]/.test(text)) throw new Error(`site: ${l.code}.json contains an en or em dash`);
+  if (/[\u2013\u2014]/.test(text)) throw new Error(`site: ${l.code}.json contains an en or em dash`);
   if (/\p{Extended_Pictographic}/u.test(text)) throw new Error(`site: ${l.code}.json contains an emoji`);
 }
 
