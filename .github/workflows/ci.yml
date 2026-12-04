@@ -39,7 +39,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun scripts/build.mjs
       - run: bun scripts/smoke.mjs
-      - run: bun -e "const m = require('./dist/index.cjs'); if (!m.equal(new Map([[{ a: 1 }, 1]]), new Map([[{ a: 1 }, 1]]))) process.exit(1)"
+      - run: |
+          bun -e "const m = require('./dist/index.cjs'); if (!m.equal(new Map([[{ a: 1 }, 1]]), new Map([[{ a: 1 }, 1]]))) process.exit(1)"
 
   deno:
     runs-on: ubuntu-latest
