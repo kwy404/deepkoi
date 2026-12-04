@@ -14,7 +14,7 @@
   "copy": "コピー",
   "copied": "コピーしました",
   "copy_label": "インストールコマンドをコピー",
-  "hero_eyebrow": "v0.1.0、依存ゼロ、gzip 4.9 kB",
+  "hero_eyebrow": "v0.1.1、依存ゼロ、gzip 4.9 kB",
   "hero_title_html": "<span class=\"grad\">structuredClone</span> でコピーできるすべてのための、深い等価性チェック。",
   "hero_sub": "deepkoi は、オブジェクトキーを持つ Map、Set、typed array、エラー、循環参照、共有参照を、プラットフォームがコピーするのと同じ基準で比較し、2 つの値が食い違う正確な場所を示します。",
   "hero_hint": "水面に触れてみてください。鯉が気づきます。",

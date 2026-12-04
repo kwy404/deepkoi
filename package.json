@@ -1,6 +1,6 @@
 {
   "name": "deepkoi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deep equality for everything structuredClone can copy: Map, Set, typed arrays, errors, cycles and shared references, with a strict mode and a diff path for test runners.",
   "keywords": [
     "deep-equal",

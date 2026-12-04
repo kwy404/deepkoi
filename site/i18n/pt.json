@@ -14,7 +14,7 @@
   "copy": "Copiar",
   "copied": "Copiado",
   "copy_label": "Copiar o comando de instalação",
-  "hero_eyebrow": "v0.1.0, zero dependências, 4,9 kB gzip",
+  "hero_eyebrow": "v0.1.1, zero dependências, 4,9 kB gzip",
   "hero_title_html": "Igualdade profunda para tudo que o <span class=\"grad\">structuredClone</span> consegue copiar.",
   "hero_sub": "O deepkoi compara Maps com chaves de objeto, Sets, typed arrays, erros, ciclos e referências compartilhadas do jeito que a plataforma os copia, e aponta o ponto exato onde dois valores divergem.",
   "hero_hint": "Toque na água. Os koi vão perceber.",

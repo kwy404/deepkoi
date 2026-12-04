@@ -346,7 +346,7 @@ function page(lang) {
       runtimePlatform: 'Node.js, Bun, Deno, browsers',
       license: 'https://opensource.org/licenses/MIT',
       inLanguage: lang.code,
-      version: '0.1.0',
+      version: '0.1.1',
       author: { '@type': 'Person', name: 'Alexandre Kohler', url: 'https://github.com/kwy404' },
     },
     {
