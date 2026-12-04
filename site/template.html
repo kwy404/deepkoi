@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:title}}</title>
+<meta name="description" content="{{t:description}}">
+<link rel="canonical" href="{{url}}">
+{{alternates}}
+<meta name="theme-color" content="#0B1226" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFF8F0" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="deepkoi">
+<meta property="og:title" content="{{t:title}}">
+<meta property="og:description" content="{{t:description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://kwy404.github.io/deepkoi/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="{{t:og_alt}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{{ogLocale}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{t:title}}">
+<meta name="twitter:description" content="{{t:description}}">
+<meta name="twitter:image" content="https://kwy404.github.io/deepkoi/og.png">
+<meta name="twitter:image:alt" content="{{t:og_alt}}">
+<link rel="icon" href="{{base}}favicon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('deepkoi-theme'); } catch (e) {}
+    var dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var root = document.documentElement;
+    root.classList.add(dark ? 'dark' : 'light');
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.style.colorScheme = dark ? 'dark' : 'light';
+{{redirect}}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600{{extraFont}}&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css">
+<style>
+{{css}}
+</style>
+<script type="application/ld+json">{{jsonld}}</script>
+</head>
+<body class="bg-background text-foreground antialiased">
+<a class="skip" href="#main">{{t:skip}}</a>
+
+<header class="site-header" id="top" data-island v-data="{ dark: isDark(), langOpen: false, active: {{langIndex}}, langs: {{langs}} }">
+  <div class="mx-auto max-w-6xl px-4 nav-row">
+    <a class="brand" href="{{base}}{{langPath}}" aria-label="deepkoi">
+      <span class="brand-mark" aria-hidden="true">{{logo}}</span><span>deep<b>koi</b></span>
+    </a>
+    <nav aria-label="Main" class="nav-links">
+      <a href="#features">{{t:nav_features}}</a>
+      <a href="#playground">{{t:nav_playground}}</a>
+      <a href="#why">{{t:nav_why}}</a>
+      <a href="#api">{{t:nav_api}}</a>
+      <a href="#bench">{{t:nav_bench}}</a>
+      <a href="#faq">{{t:nav_faq}}</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="lang" @outside="langOpen = false">
+        <button type="button" class="tool-btn" aria-haspopup="listbox" :aria-expanded="String(langOpen)" aria-controls="lang-list" aria-label="{{t:lang_label}}: {{t:langName}}" v-ref="langBtn"
+          @click="langOpen = !langOpen; focusEl(langOpen ? $refs.langList : null)"
+          @keydown.down.prevent="langOpen = true; focusEl($refs.langList)">
+          {{icon:globe}}<span class="lang-code">{{langCode}}</span>{{icon:chevron-down}}
+        </button>
+        <ul id="lang-list" class="menu" role="listbox" tabindex="-1" aria-label="{{t:lang_label}}" v-ref="langList" v-show="langOpen" v-cloak
+          :aria-activedescendant="'lang-' + active"
+          @keydown="active = listKey($event, active, langs.length)"
+          @keydown.enter.prevent="goLang(langs[active].code, langs[active].href)"
+          @keydown.space.prevent="goLang(langs[active].code, langs[active].href)"
+          @keydown.esc="langOpen = false; focusEl($refs.langBtn)"
+          @keydown.tab="langOpen = false">
+          <li v-for="(l, i) in langs" :key="l.code" :id="'lang-' + i" role="option" :lang="l.code" :aria-selected="String(l.code === '{{lang}}')" :class="{ active: i === active }" @click="goLang(l.code, l.href)" @mousemove="active = i">
+            <span>{ l.name }</span><span class="menu-check" v-show="l.code === '{{lang}}'">{{icon:check}}</span>
+          </li>
+        </ul>
+      </div>
+      <button type="button" class="switch theme-switch" role="switch" :aria-checked="String(dark)" aria-label="{{t:theme_label}}" @click="dark = applyTheme(!dark)">
+        <span class="switch-thumb" aria-hidden="true"><span class="i-sun">{{icon:sun}}</span><span class="i-moon">{{icon:moon}}</span></span>
+      </button>
+      <a class="tool-btn icon-only" href="https://github.com/kwy404/deepkoi" aria-label="GitHub">{{icon:brand-github}}</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="grid-lines" aria-hidden="true"></div>
+    <div class="mx-auto max-w-6xl px-4 hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow pill"><span class="dot"></span>{{t:hero_eyebrow}}</p>
+        <h1 id="hero-title">{{tr:hero_title_html}}</h1>
+        <p class="lead">{{t:hero_sub}}</p>
+        <div class="hero-actions">
+          <a class="cta" href="#playground">{{icon:play}}<span>{{t:hero_try}}</span></a>
+          <a class="cta ghost" href="#api">{{icon:book-open}}<span>{{t:hero_api}}</span></a>
+        </div>
+        <div class="install" data-island v-data="{ done: false }" @mouseleave="done = false">
+          <span class="prompt" aria-hidden="true">$</span><code>npm i deepkoi</code>
+          <button type="button" class="copy-btn" :class="{ done: done }" aria-label="{{t:copy_label}}" @click="copyText('npm i deepkoi'); done = true" @blur="done = false">
+            <span v-show="!done">{{icon:copy}}</span><span v-show="done" v-cloak>{{icon:check}}</span>
+            <span class="copy-label" aria-live="polite" v-text="done ? '{{t:copied}}' : '{{t:copy}}'">{{t:copy}}</span>
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="beam"></div>
+        <div class="pond-wrap parallax" data-depth="0.04">{{art:heroPond}}</div>
+        <div class="window hero-window parallax" data-depth="-0.03">
+          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-tab">{{icon:code}} pond.test.js</span><span class="win-live"><span class="live-dot"></span>live</span></div>
+          <div class="win-body">
+            <pre class="demo-code"><code id="demo-code">{{code:hero}}</code></pre>
+            <div class="demo-result" id="demo-result"><span class="res-label">result</span><span id="demo-value" class="res-value">true</span></div>
+          </div>
+        </div>
+        <div class="chip-float c1 glass parallax" data-depth="0.06"><span class="tile tile-teal">{{icon:equal}}</span><span><b>equal</b><small>Map, Set, Date</small></span></div>
+        <div class="chip-float c2 glass parallax" data-depth="-0.05"><span class="tile tile-koi">{{icon:route}}</span><span><b>$.users[1].tags</b><small>{{t:chip_path}}</small></span></div>
+        <div class="chip-float c3 glass parallax" data-depth="0.08"><span class="tile tile-gold">{{icon:feather}}</span><span><b>{{stat:size}}</b><small>{{t:chip_deps}}</small></span></div>
+      </div>
+    </div>
+    <div class="mx-auto max-w-6xl px-4">
+      <ul class="runtimes" aria-label="{{t:runs_on}}">
+        <li class="runtimes-label">{{t:runs_on}}</li>
+        <li>{{icon:terminal}} Node.js 18+</li><li>{{icon:zap}} Bun</li><li>{{icon:cube}} Deno</li><li>{{icon:globe}} Chrome</li><li>{{icon:globe}} Firefox</li><li>{{icon:globe}} Safari</li><li>{{icon:braces}} TypeScript</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features" class="section band band-a" aria-labelledby="features-title">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="section-head reveal">
+        <p class="eyebrow">{{t:eb_features}}</p>
+        <h2 id="features-title">{{t:features_title}}</h2>
+      </div>
+      <ul class="bento">
+        <li class="cell cell-hero glass reveal">
+          <span class="tile tile-koi">{{icon:fish}}</span>
+          <h3>{{t:f1_t}}</h3><p>{{t:f1_d}}</p>
+          <div class="mini-window">
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-tab">roundtrip.js</span></div>
+            <ul class="roundtrip" id="roundtrip"></ul>
+          </div>
+        </li>
+        <li class="cell cell-wide glass reveal"><span class="tile tile-teal">{{icon:map}}</span><h3>{{t:f2_t}}</h3><p>{{t:f2_d}}</p><div class="cell-art">{{art:spotMaps}}</div></li>
+        <li class="cell glass reveal"><span class="tile tile-violet">{{icon:hash}}</span><h3>{{t:f3_t}}</h3><p>{{t:f3_d}}</p><div class="cell-art">{{art:spotBytes}}</div></li>
+        <li class="cell glass reveal"><span class="tile tile-gold">{{icon:infinity}}</span><h3>{{t:f4_t}}</h3><p>{{t:f4_d}}</p><div class="cell-art small">{{art:spotCycle}}</div></li>
+        <li class="cell cell-wide glass reveal"><span class="tile tile-koi">{{icon:route}}</span><h3>{{t:f6_t}}</h3><p>{{t:f6_d}}</p><div class="cell-art">{{art:spotPath}}</div></li>
+        <li class="cell glass reveal"><span class="tile tile-rose">{{icon:triangle-alert}}</span><h3>{{t:f5_t}}</h3><p>{{t:f5_d}}</p><pre class="mini-code"><code>{{code:errors}}</code></pre></li>
+        <li class="cell glass reveal cell-stat"><span class="tile tile-teal">{{icon:feather}}</span><h3>{{t:f7_t}}</h3><p>{{t:f7_d}}</p><strong class="big-num" data-count="{{stat:sizeNum}}" data-decimals="1" data-suffix=" kB">{{stat:size}}</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="playground" class="section band band-b" aria-labelledby="pg-title">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="section-head reveal">
+        <p class="eyebrow">{{t:eb_playground}}</p>
+        <h2 id="pg-title">{{t:pg_title}}</h2>
+        <p>{{t:pg_sub}}</p>
+      </div>
+      <div class="pg glass reveal" data-island v-data="pgState()">
+        <div class="pg-toolbar">
+          <div class="dropdown" @outside="presetOpen = false">
+            <span class="field-label" id="preset-label">{{t:pg_examples}}</span>
+            <button type="button" class="select-btn" aria-haspopup="listbox" aria-labelledby="preset-label preset-value" :aria-expanded="String(presetOpen)" aria-controls="preset-list" v-ref="presetBtn"
+              @click="presetOpen = !presetOpen; presetActive = preset; focusEl(presetOpen ? $refs.presetList : null)"
+              @keydown.down.prevent="presetOpen = true; presetActive = preset; focusEl($refs.presetList)">
+              <span class="select-icon">{{icon:sparkles}}</span><span id="preset-value" v-text="presets[preset].name"></span>{{icon:chevron-down}}
+            </button>
+            <ul id="preset-list" class="menu" role="listbox" tabindex="-1" aria-labelledby="preset-label" v-ref="presetList" v-show="presetOpen" v-cloak
+              :aria-activedescendant="'preset-' + presetActive"
+              @keydown="presetActive = listKey($event, presetActive, presets.length)"
+              @keydown.enter.prevent="preset = presetActive; left = presets[preset].left; right = presets[preset].right; presetOpen = false; focusEl($refs.presetBtn)"
+              @keydown.space.prevent="preset = presetActive; left = presets[preset].left; right = presets[preset].right; presetOpen = false; focusEl($refs.presetBtn)"
+              @keydown.esc="presetOpen = false; focusEl($refs.presetBtn)"
+              @keydown.tab="presetOpen = false">
+              <li v-for="(p, i) in presets" :key="i" :id="'preset-' + i" role="option" :aria-selected="String(i === preset)" :class="{ active: i === presetActive }"
+                @click="preset = i; left = p.left; right = p.right; presetOpen = false; focusEl($refs.presetBtn)" @mousemove="presetActive = i">
+                <span>{ p.name }</span><span class="menu-check" v-show="i === preset">{{icon:check}}</span>
+              </li>
+            </ul>
+          </div>
+          <div class="seg-wrap">
+            <span class="field-label" id="mode-label">{{t:pg_mode}}</span>
+            <div class="seg" role="radiogroup" aria-labelledby="mode-label" @keydown.left.prevent="mode = 'loose'; opts = defaults(false); focusEl($refs.modeLoose)" @keydown.right.prevent="mode = 'strict'; opts = defaults(true); focusEl($refs.modeStrict)">
+              <span class="seg-thumb" :class="{ right: mode === 'strict' }" aria-hidden="true"></span>
+              <button type="button" role="radio" v-ref="modeLoose" :aria-checked="String(mode === 'loose')" :tabindex="mode === 'loose' ? 0 : -1" @click="mode = 'loose'; opts = defaults(false)">equal</button>
+              <button type="button" role="radio" v-ref="modeStrict" :aria-checked="String(mode === 'strict')" :tabindex="mode === 'strict' ? 0 : -1" @click="mode = 'strict'; opts = defaults(true)">strictEqual</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="editors">
+          <div class="window editor" :class="{ focused: focus === 'left' }">
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-tab"><span class="dot-koi"></span>{{t:pg_left}}</span></div>
+            <div class="editor-scroll">
+              <div class="editor-inner">
+                <div class="gutter" aria-hidden="true"><span v-for="n in lines(left)" :key="n">{ n }</span></div>
+                <div class="code-stack">
+                  <pre class="code-hl" aria-hidden="true" v-html="hl(left)"></pre>
+                  <textarea v-model="left" v-ref="leftTa" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="{{t:pg_left}}" :rows="lines(left).length" :style="'width:' + cols(left) + 'ch'" @focus="focus = 'left'"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="window editor" :class="{ focused: focus === 'right' }">
+            <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-tab"><span class="dot-ink"></span>{{t:pg_right}}</span></div>
+            <div class="editor-scroll">
+              <div class="editor-inner">
+                <div class="gutter" aria-hidden="true"><span v-for="n in lines(right)" :key="n">{ n }</span></div>
+                <div class="code-stack">
+                  <pre class="code-hl" aria-hidden="true" v-html="hl(right)"></pre>
+                  <textarea v-model="right" v-ref="rightTa" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="{{t:pg_right}}" :rows="lines(right).length" :style="'width:' + cols(right) + 'ch'" @focus="focus = 'right'"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chips" role="group" aria-label="{{t:pg_insert}}">
+          <span class="field-label">{{icon:plus}} {{t:pg_insert}}</span>
+          <button type="button" class="chip" v-for="h in helpers" :key="h.label" @mousedown.prevent="focus" @click="focus === 'left' ? (left = insert($refs.leftTa, left, h.code)) : (right = insert($refs.rightTa, right, h.code))">{ h.label }</button>
+        </div>
+        <p class="helpers-note">{{tr:pg_helpers_html}}</p>
+
+        <div class="pg-bottom">
+          <div class="options" role="group" aria-labelledby="opt-label">
+            <span class="field-label" id="opt-label">{{icon:target}} {{t:pg_options}}</span>
+            <div class="option" v-for="o in optList" :key="o.key">
+              <button type="button" class="switch small" role="switch" :aria-checked="String(opts[o.key])" :aria-labelledby="'opt-' + o.key" @click="opts[o.key] = !opts[o.key]"><span class="switch-thumb" aria-hidden="true"></span></button>
+              <span class="option-label" :id="'opt-' + o.key" @click="opts[o.key] = !opts[o.key]">{ o.label } <code>{ o.key }</code></span>
+            </div>
+          </div>
+          <div class="verdict" :class="'is-' + compute(left, right, mode, opts).state" aria-live="polite">
+            <div class="verdict-title">
+              <span class="v-icon" v-show="compute(left, right, mode, opts).state === 'equal'">{{icon:equal}}</span>
+              <span class="v-icon" v-show="compute(left, right, mode, opts).state === 'diff'">{{icon:not-equal}}</span>
+              <span class="v-icon" v-show="compute(left, right, mode, opts).state === 'error'">{{icon:triangle-alert}}</span>
+              <strong v-text="compute(left, right, mode, opts).title"></strong>
+              <span class="reason" v-show="compute(left, right, mode, opts).reason" v-text="compute(left, right, mode, opts).reason"></span>
+            </div>
+            <div class="crumbs-wrap" v-show="compute(left, right, mode, opts).crumbs.length">
+              <span class="field-label">{{icon:route}} {{t:pg_path}}</span>
+              <ol class="crumbs"><li v-for="c in compute(left, right, mode, opts).crumbs" :class="{ last: c.last }">{ c.label }</li></ol>
+            </div>
+            <p class="verdict-msg" v-text="compute(left, right, mode, opts).message"></p>
+            <div class="sbs" v-show="compute(left, right, mode, opts).loose">
+              <span class="field-label">{{icon:columns}} {{t:pg_compare}}</span>
+              <dl>
+                <div><dt><code>equal</code></dt><dd v-text="compute(left, right, mode, opts).loose"></dd></div>
+                <div><dt><code>strictEqual</code></dt><dd v-text="compute(left, right, mode, opts).strict"></dd></div>
+                <div><dt>{{t:pg_json}}</dt><dd v-text="compute(left, right, mode, opts).json"></dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="section band band-a" aria-labelledby="why-title">
+    <div class="mx-auto max-w-6xl px-4 why-grid">
+      <div class="reveal">
+        <p class="eyebrow">{{t:eb_why}}</p>
+        <h2 id="why-title">{{t:why_title}}</h2>
+        <p class="body">{{t:why_p1}}</p>
+        <p class="body">{{t:why_p2}}</p>
+      </div>
+      <div class="glass table-card reveal">
+        <h3>{{icon:shield-check}} {{t:why_table_title}}</h3>
+        <div class="table-scroll">
+          {{whyTable}}
+        </div>
+        <p class="note">{{t:why_note}}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="api" class="section band band-b" aria-labelledby="api-title">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="section-head reveal"><p class="eyebrow">{{t:eb_api}}</p><h2 id="api-title">{{t:api_title}}</h2><p>{{t:api_sub}}</p></div>
+      <div class="api-grid">
+        <article class="api-card glass reveal"><span class="tile tile-koi">{{icon:equal}}</span><div><code class="sig"><b>equal</b>(a, b, options?): boolean</code><p>{{t:api_equal}}</p></div></article>
+        <article class="api-card glass reveal"><span class="tile tile-violet">{{icon:shield-check}}</span><div><code class="sig"><b>strictEqual</b>(a, b, options?): boolean</code><p>{{t:api_strict}}</p></div></article>
+        <article class="api-card glass reveal"><span class="tile tile-teal">{{icon:route}}</span><div><code class="sig"><b>diff</b>(a, b, options?): Difference | undefined</code><p>{{t:api_diff}}</p></div></article>
+        <article class="api-card glass reveal"><span class="tile tile-gold">{{icon:link}}</span><div><code class="sig"><b>formatPath</b>(path): string</code><p>{{t:api_format}}</p></div></article>
+      </div>
+      <div class="window code-window reveal" data-island v-data="{ tab: 0 }">
+        <div class="win-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <div class="tablist" role="tablist" aria-label="{{t:api_title}}" @keydown="tab = focusTab($el, listKey($event, tab, 4, true))">
+            <button type="button" role="tab" id="tab-0" aria-controls="panel-0" :aria-selected="String(tab === 0)" :tabindex="tab === 0 ? 0 : -1" @click="tab = 0">{{icon:code}} app.mjs</button>
+            <button type="button" role="tab" id="tab-1" aria-controls="panel-1" :aria-selected="String(tab === 1)" :tabindex="tab === 1 ? 0 : -1" @click="tab = 1">{{icon:code}} app.cjs</button>
+            <button type="button" role="tab" id="tab-2" aria-controls="panel-2" :aria-selected="String(tab === 2)" :tabindex="tab === 2 ? 0 : -1" @click="tab = 2">{{icon:test-tube}} model.test.js</button>
+            <button type="button" role="tab" id="tab-3" aria-controls="panel-3" :aria-selected="String(tab === 3)" :tabindex="tab === 3 ? 0 : -1" @click="tab = 3">{{icon:target}} options.js</button>
+          </div>
+        </div>
+        <div role="tabpanel" id="panel-0" aria-labelledby="tab-0" tabindex="0" v-show="tab === 0">{{codewin:esm}}</div>
+        <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0" v-show="tab === 1" v-cloak>{{codewin:cjs}}</div>
+        <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" v-show="tab === 2" v-cloak>{{codewin:test}}</div>
+        <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" v-show="tab === 3" v-cloak>{{codewin:opts}}</div>
+      </div>
+      <div class="glass table-card reveal">
+        <h3>{{icon:columns}} {{t:rules_title}}</h3>
+        <div class="table-scroll">
+          <table class="rules">
+            <thead><tr><th scope="col">{{t:rules_type}}</th><th scope="col">{{t:rules_loose}}</th><th scope="col">{{t:rules_strict}}</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">{{t:r_zero}}</th><td>{{t:r_zero_l}}</td><td>{{t:r_zero_s}}</td></tr>
+              <tr><th scope="row">{{t:r_proto}}</th><td>{{t:r_proto_l}}</td><td>{{t:r_proto_s}}</td></tr>
+              <tr><th scope="row"><code>{{t:r_holes}}</code></th><td>{{t:r_holes_l}}</td><td>{{t:r_holes_s}}</td></tr>
+              <tr><th scope="row"><code>{{t:r_shared}}</code></th><td>{{t:r_shared_l}}</td><td>{{t:r_shared_s}}</td></tr>
+              <tr><th scope="row">{{t:r_err}}</th><td>{{t:r_err_l}}</td><td>{{t:r_err_s}}</td></tr>
+              <tr><th scope="row">{{t:r_fn}}</th><td>{{t:r_fn_l}}</td><td>{{t:r_fn_s}}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto" class="section band band-a" aria-labelledby="howto-title">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="section-head reveal"><p class="eyebrow">{{t:eb_howto}}</p><h2 id="howto-title">{{t:howto_title}}</h2><p>{{t:howto_sub}}</p></div>
+      <div class="how-grid">
+        {{howto}}
+      </div>
+    </div>
+  </section>
+
+  <section id="bench" class="section band band-b" aria-labelledby="bench-title">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="section-head reveal"><p class="eyebrow">{{t:eb_bench}}</p><h2 id="bench-title">{{t:bench_title}}</h2><p>{{t:bench_sub}}</p></div>
+      <div class="glass bench reveal" data-island v-data="{ c: 0 }">
+        <div class="tablist pills" role="tablist" aria-label="{{t:bench_title}}" @keydown="c = focusTab($el, listKey($event, c, {{benchCount}}, true))">
+          {{benchTabs}}
+        </div>
+        {{benchPanels}}
+        <p class="note">{{icon:cpu}} {{benchMachine}}</p>
+        <p class="note">{{t:bench_note}}</p>
+      </div>
+      <div class="stats">
+        <div class="stat glass reveal"><span class="tile tile-koi">{{icon:feather}}</span><strong data-count="{{stat:sizeNum}}" data-decimals="1" data-suffix=" kB">{{stat:size}}</strong><span>{{t:stat_size}}</span></div>
+        <div class="stat glass reveal"><span class="tile tile-teal">{{icon:package}}</span><strong data-count="0">0</strong><span>{{t:stat_deps}}</span></div>
+        <div class="stat glass reveal"><span class="tile tile-violet">{{icon:test-tube}}</span><strong data-count="{{stat:tests}}">{{stat:tests}}</strong><span>{{t:stat_tests}}</span></div>
+        <div class="stat glass reveal"><span class="tile tile-gold">{{icon:circle-check}}</span><strong data-count="100" data-suffix="%">{{stat:coverage}}</strong><span>{{t:stat_cov}}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section band band-a" aria-labelledby="faq-title">
+    <div class="mx-auto max-w-3xl px-4">
+      <div class="section-head center reveal"><p class="eyebrow">{{t:eb_faq}}</p><h2 id="faq-title">{{t:faq_title}}</h2></div>
+      <div class="faq reveal" data-island v-data="{ open: 0 }">
+        {{faq}}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div class="mx-auto max-w-6xl px-4">
+      <div class="cta-card reveal">
+        <div class="cta-copy">
+          <h2 id="cta-title">{{t:cta_title}}</h2>
+          <p>{{t:cta_sub}}</p>
+          <div class="hero-actions">
+            <a class="cta" href="https://www.npmjs.com/package/deepkoi">{{icon:package}}<span>{{t:cta_npm}}</span></a>
+            <a class="cta ghost on-dark" href="https://github.com/kwy404/deepkoi">{{icon:brand-github}}<span>{{t:cta_github}}</span></a>
+          </div>
+        </div>
+        <div class="cta-art">{{art:leap}}</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="mx-auto max-w-6xl px-4 footer-grid">
+    <div class="footer-brand">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">{{logo}}</span><span>deep<b>koi</b></span></div>
+      <p>{{t:footer_tagline}}</p>
+      <p class="footer-small">{{tr:footer_license_html}}</p>
+    </div>
+    <nav class="footer-col" aria-label="{{t:fc_product}}">
+      <h3>{{t:fc_product}}</h3>
+      <a href="#features">{{t:nav_features}}</a><a href="#playground">{{t:nav_playground}}</a><a href="#api">{{t:nav_api}}</a><a href="#bench">{{t:nav_bench}}</a>
+    </nav>
+    <nav class="footer-col" aria-label="{{t:fc_resources}}">
+      <h3>{{t:fc_resources}}</h3>
+      <a href="https://github.com/kwy404/deepkoi#readme">{{icon:book-open}} README</a>
+      <a href="https://github.com/kwy404/deepkoi/blob/main/CHANGELOG.md">{{icon:list}} Changelog</a>
+      <a href="https://www.npmjs.com/package/deepkoi">{{icon:package}} npm</a>
+    </nav>
+    <nav class="footer-col" aria-label="{{t:fc_project}}">
+      <h3>{{t:fc_project}}</h3>
+      <a href="https://github.com/kwy404/deepkoi">{{icon:brand-github}} GitHub</a>
+      <a href="https://github.com/kwy404/deepkoi/issues">{{icon:circle-x}} {{t:fl_issues}}</a>
+      <a href="https://github.com/kwy404/deepkoi/blob/main/LICENSE">{{icon:shield-check}} MIT</a>
+    </nav>
+    <div class="footer-col">
+      <h3>{{t:fc_built}}</h3>
+      <p class="footer-small">{{tr:footer_built_html}}</p>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="rt">{{rt}}</script>
+<script type="application/json" id="howto-code">{{howtoCode}}</script>
+<script src="https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.full.min.js" data-manual defer></script>
+<script type="module">
+{{module}}
+</script>
+</body>
+</html>
