@@ -1,0 +1,46 @@
+{
+  "machine": "AMD Ryzen 7 7800X3D, Windows 10, Node v24.16.0",
+  "unit": "ops/s, median of 7 runs",
+  "results": {
+    "small object": {
+      "deepkoi equal": 2728670,
+      "deepkoi strictEqual": 671519,
+      "node:util isDeepStrictEqual": 1627511,
+      "dequal 2.0.3": 4318695,
+      "fast-deep-equal/es6 3.1.3": 3580932,
+      "lodash.isequal 4.5.0": 999328
+    },
+    "1,000 records (JSON-like)": {
+      "deepkoi equal": 3024,
+      "deepkoi strictEqual": 663,
+      "node:util isDeepStrictEqual": 1559,
+      "dequal 2.0.3": 3929,
+      "fast-deep-equal/es6 3.1.3": 3287,
+      "lodash.isequal 4.5.0": 1036
+    },
+    "Map + Set + Date": {
+      "deepkoi equal": 67688,
+      "deepkoi strictEqual": 33958,
+      "node:util isDeepStrictEqual": 43532,
+      "dequal 2.0.3": 178316,
+      "fast-deep-equal/es6 3.1.3": 106968,
+      "lodash.isequal 4.5.0": 8259
+    },
+    "Float64Array 64k": {
+      "deepkoi equal": 427558,
+      "deepkoi strictEqual": 386362,
+      "node:util isDeepStrictEqual": 463709,
+      "dequal 2.0.3": 5329,
+      "fast-deep-equal/es6 3.1.3": 182072,
+      "lodash.isequal 4.5.0": 17586
+    },
+    "1,000 records, one differs (index 500)": {
+      "deepkoi equal": 6554,
+      "deepkoi strictEqual": 1373,
+      "node:util isDeepStrictEqual": 2696,
+      "dequal 2.0.3": 7027,
+      "fast-deep-equal/es6 3.1.3": 5839,
+      "lodash.isequal 4.5.0": 1888
+    }
+  }
+}
