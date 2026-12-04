@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" alt="deepkoi: two koi circling each other. Deep equality for everything structuredClone can copy." width="840">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+    <img src="../assets/banner-light.svg" alt="deepkoi: two koi circling each other. Deep equality for everything structuredClone can copy." width="840">
   </picture>
 </p>
 
@@ -11,11 +11,11 @@
   <img src="https://img.shields.io/badge/dependencies-0-2fb39b.svg" alt="zero dependencies">
   <a href="https://bundlephobia.com/package/deepkoi"><img src="https://img.shields.io/bundlephobia/minzip/deepkoi.svg" alt="bundle size"></a>
   <img src="https://img.shields.io/badge/coverage-100%25-2fb39b.svg" alt="100% line coverage">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> | <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a> | 日本語
+  <a href="../README.md">English</a> | <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a> | 日本語
 </p>
 
 **deepkoi** は、JavaScript と TypeScript のためのオブジェクト深い比較(deep equal)ライブラリです。オブジェクト、配列、`Map`、`Set`、typed array、`ArrayBuffer`、`DataView`、`Date`、`RegExp`、エラー、循環参照、共有参照を、`structuredClone` と同じルールで比較します。依存ゼロで、Node、Bun、Deno、ブラウザで動作し、`diff` 関数で 2 つの値が食い違う正確なパスを取得できます。
@@ -250,4 +250,4 @@ ESM(`import`)と CommonJS(`require`)の両方を公開しており、それぞ�
 
 ## ライセンス
 
-[MIT](LICENSE)、copyright 2026 Alexandre Kohler
+[MIT](../LICENSE)、copyright 2026 Alexandre Kohler

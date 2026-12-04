@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  English | <a href="README.pt.md">Português</a> | <a href="README.es.md">Español</a> | <a href="README.ja.md">日本語</a>
+  English | <a href="i18n/README.pt.md">Português</a> | <a href="i18n/README.es.md">Español</a> | <a href="i18n/README.ja.md">日本語</a>
 </p>
 
 **deepkoi** is a deep equality check for JavaScript and TypeScript that compares objects, arrays, `Map`, `Set`, typed arrays, `ArrayBuffer`, `DataView`, `Date`, `RegExp`, errors, circular references and shared references, following the same rules as `structuredClone`. It has zero dependencies, runs in Node, Bun, Deno and browsers, and its `diff` function tells you the exact path where two values differ.

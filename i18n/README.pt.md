@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" alt="deepkoi: two koi circling each other. Deep equality for everything structuredClone can copy." width="840">
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/banner-dark.svg">
+    <img src="../assets/banner-light.svg" alt="deepkoi: two koi circling each other. Deep equality for everything structuredClone can copy." width="840">
   </picture>
 </p>
 
@@ -11,11 +11,11 @@
   <img src="https://img.shields.io/badge/dependencies-0-2fb39b.svg" alt="zero dependencies">
   <a href="https://bundlephobia.com/package/deepkoi"><img src="https://img.shields.io/bundlephobia/minzip/deepkoi.svg" alt="bundle size"></a>
   <img src="https://img.shields.io/badge/coverage-100%25-2fb39b.svg" alt="100% line coverage">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> | Português | <a href="README.es.md">Español</a> | <a href="README.ja.md">日本語</a>
+  <a href="../README.md">English</a> | Português | <a href="README.es.md">Español</a> | <a href="README.ja.md">日本語</a>
 </p>
 
 **deepkoi** é uma biblioteca de comparação profunda (deep equal) para JavaScript e TypeScript que compara objetos, arrays, `Map`, `Set`, typed arrays, `ArrayBuffer`, `DataView`, `Date`, `RegExp`, erros, referências circulares e referências compartilhadas, seguindo as mesmas regras do `structuredClone`. Não tem dependências, roda em Node, Bun, Deno e navegadores, e a função `diff` mostra o caminho exato onde dois valores diferem.
@@ -250,4 +250,4 @@ A landing page em `docs/` é gerada por `npm run site` a partir de `site/`. Foi 
 
 ## Licença
 
-[MIT](LICENSE), copyright 2026 Alexandre Kohler
+[MIT](../LICENSE), copyright 2026 Alexandre Kohler
